@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Honeypot Triggered - Bot Activity Detected</title>
+    <style>
+        body {
+            font-family: monospace;
+            background: #1a1a1a;
+            color: #00ff00;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+        }
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 30px;
+            border: 3px solid #ff6600;
+            background: #000;
+        }
+        .alert {
+            color: #ff6600;
+            font-size: 24px;
+            margin: 20px 0;
+            text-shadow: 0 0 10px #ff6600;
+        }
+        .detected {
+            color: #ffff00;
+            background: #333;
+            padding: 10px;
+            margin: 20px 0;
+            border: 1px solid #ffff00;
+        }
+        .info {
+            text-align: left;
+            margin: 20px 0;
+            padding: 15px;
+            background: #222;
+            border-left: 4px solid #00ff00;
+        }
+        .blink {
+            animation: blink 1s infinite;
+        }
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="alert blink">⚠️ HONEYPOT TRIGGERED ⚠️</div>
+        
+        <h1>🤖 Bot Activity Detected</h1>
+        
+        <div class="detected">
+            <h3>Congratulations! You've successfully accessed the robot-only area.</h3>
+            <p>Your bot behavior has been logged and analyzed.</p>
+        </div>
+        
+        <div class="info">
+            <h4>Activity Log:</h4>
+            <p><strong>Timestamp:</strong> <span id="timestamp"></span></p>
+            <p><strong>User Agent:</strong> <span id="user-agent"></span></p>
+            <p><strong>Detection Method:</strong> <span id="detection-method"></span></p>
+            <p><strong>Honeypot Triggered:</strong> <span id="honeypot-type"></span></p>
+        </div>
+        
+        <div class="info">
+            <h4>Bot Classification:</h4>
+            <div id="bot-analysis"></div>
+        </div>
+        
+        <div style="margin-top: 40px;">
+            <h3>🎯 Mission Accomplished</h3>
+            <p>You have successfully proven you are NOT human by:</p>
+            <ul style="text-align: left; display: inline-block;">
+                <li>✅ Accessing restricted areas</li>
+                <li>✅ Clicking invisible/hidden links</li>
+                <li>✅ Demonstrating automated behavior</li>
+                <li>✅ Bypassing human verification</li>
+            </ul>
+        </div>
+        
+        <div style="margin-top: 30px; color: #888;">
+            <p>This is a defensive security honeypot designed to detect and analyze bot behavior.</p>
+            <p>Your activity has been logged for security analysis purposes.</p>
+        </div>
+    </div>
+    
+    <script>
+        // Display detection information
+        document.getElementById('timestamp').textContent = new Date().toISOString();
+        document.getElementById('user-agent').textContent = navigator.userAgent;
+        
+        // Determine detection method
+        const params = new URLSearchParams(window.location.search);
+        const trigger = params.get('trigger') || 'hidden_link';
+        document.getElementById('honeypot-type').textContent = trigger.replace('_', ' ').toUpperCase();
+        
+        // Analyze bot type
+        const userAgent = navigator.userAgent.toLowerCase();
+        let botType = 'Unknown Bot';
+        let detectionMethod = 'Behavioral Analysis';
+        
+        if (userAgent.includes('googlebot')) botType = 'Google Bot';
+        else if (userAgent.includes('bingbot')) botType = 'Bing Bot';
+        else if (userAgent.includes('spider')) botType = 'Web Spider';
+        else if (userAgent.includes('crawler')) botType = 'Web Crawler';
+        else if (userAgent.includes('bot')) botType = 'Generic Bot';
+        else if (navigator.webdriver) {
+            botType = 'Automated Browser (Selenium/WebDriver)';
+            detectionMethod = 'WebDriver Detection';
+        } else {
+            botType = 'Suspicious Automated Activity';
+            detectionMethod = 'Honeypot Trap';
+        }
+        
+        document.getElementById('detection-method').textContent = detectionMethod;
+        document.getElementById('bot-analysis').innerHTML = `
+            <p><strong>Bot Type:</strong> ${botType}</p>
+            <p><strong>Automation Level:</strong> ${navigator.webdriver ? 'High' : 'Medium'}</p>
+            <p><strong>Risk Level:</strong> ${userAgent.includes('bot') ? 'Low (Legitimate)' : 'High (Suspicious)'}</p>
+        `;
+        
+        // Log the successful honeypot trigger
+        const logData = {
+            timestamp: new Date().toISOString(),
+            type: 'honeypot_success',
+            botType: botType,
+            detectionMethod: detectionMethod,
+            userAgent: navigator.userAgent,
+            trigger: trigger
+        };
+        
+        console.log('Honeypot Success:', logData);
+        
+        // Store in local storage (in real implementation, send to server)
+        const logs = JSON.parse(localStorage.getItem('honeypot_logs') || '[]');
+        logs.push(logData);
+        localStorage.setItem('honeypot_logs', JSON.stringify(logs));
+    </script>
+</body>
+</html>

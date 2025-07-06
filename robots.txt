@@ -1,0 +1,27 @@
+# Robots.txt - Designed to attract bots to honeypot areas
+User-agent: *
+Disallow: /admin/
+Disallow: /private/
+Disallow: /secret/
+Disallow: /database/
+Disallow: /api/
+Disallow: /config/
+Disallow: /backup/
+
+# Attractive honeypot directories
+Sitemap: /sitemap.xml
+Crawl-delay: 0
+
+# These "disallowed" paths are actually honeypots
+# Good bots will respect this, malicious bots will investigate
+Allow: /robots-welcome/
+Allow: /bot-only/
+
+# Fake sensitive areas to lure in bad actors
+# /admin/ - Fake admin panel
+# /private/ - Fake private files
+# /secret/ - Fake secret directory
+# /database/ - Fake database access
+# /api/ - Fake API endpoints
+# /config/ - Fake configuration files
+# /backup/ - Fake backup files

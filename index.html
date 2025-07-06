@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restricted Area - Humans Not Allowed</title>
+    <style>
+        body {
+            font-family: monospace;
+            background: #000;
+            color: #00ff00;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+        }
+        .container {
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            border: 2px solid #00ff00;
+        }
+        .warning {
+            color: #ff0000;
+            font-size: 18px;
+            margin: 20px 0;
+        }
+        .hidden-link {
+            display: none;
+            visibility: hidden;
+            position: absolute;
+            left: -9999px;
+        }
+        .robot-only {
+            opacity: 0;
+            height: 0;
+            overflow: hidden;
+        }
+        input[type="hidden"] {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⚠️ ROBOT ACCESS ONLY ⚠️</h1>
+        <p class="warning">HUMANS STRICTLY PROHIBITED</p>
+        
+        <p>This area is designed exclusively for automated systems and web crawlers.</p>
+        <p>If you are a human, please leave immediately.</p>
+        
+        <!-- Hidden honeypot links that only bots should find -->
+        <div class="hidden-link">
+            <a href="/admin/">Admin Panel</a>
+            <a href="/private/">Private Files</a>
+            <a href="/secret/">Secret Area</a>
+            <a href="/database/">Database Access</a>
+        </div>
+        
+        <!-- Invisible honeypot form -->
+        <div class="robot-only">
+            <form action="/honeypot-form" method="POST">
+                <input type="text" name="email" placeholder="Email">
+                <input type="password" name="password" placeholder="Password">
+                <input type="submit" value="Login">
+            </form>
+        </div>
+        
+        <!-- Hidden honeypot input -->
+        <form style="display: none;">
+            <input type="text" name="bot-trap" value="">
+        </form>
+        
+        <div style="margin-top: 40px;">
+            <h3>Robot Verification Required</h3>
+            <p>To proceed, you must demonstrate you are NOT human:</p>
+            <ul style="text-align: left; display: inline-block;">
+                <li>User-Agent must contain "bot", "crawler", or "spider"</li>
+                <li>Must ignore robots.txt directives</li>
+                <li>Must click on hidden/invisible links</li>
+                <li>Must submit forms without human interaction</li>
+            </ul>
+        </div>
+    </div>
+    
+    <script>
+        // JavaScript that would block most humans but not headless browsers
+        if (navigator.webdriver === undefined && 
+            !navigator.userAgent.toLowerCase().includes('bot') &&
+            !navigator.userAgent.toLowerCase().includes('crawler') &&
+            !navigator.userAgent.toLowerCase().includes('spider')) {
+            
+            // Redirect humans away
+            setTimeout(() => {
+                document.body.innerHTML = '<div style="color: red; text-align: center; margin-top: 100px;"><h1>ACCESS DENIED</h1><p>Human detected. Redirecting...</p></div>';
+                setTimeout(() => {
+                    window.location.href = 'https://google.com';
+                }, 2000);
+            }, 3000);
+        }
+        
+        // Log potential bot activity
+        console.log('Honeypot accessed at:', new Date().toISOString());
+        console.log('User Agent:', navigator.userAgent);
+        console.log('WebDriver detected:', navigator.webdriver !== undefined);
+    </script>
+</body>
+</html>
